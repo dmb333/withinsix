@@ -16,8 +16,20 @@
 <header class="top"><a class="mark" href="./" aria-label="WithinSix, home"><img src="assets/seal.svg" alt=""><span>WithinSix</span></a><nav aria-label="Main"><a href="practice.html">Practice</a><a href="inquire.html">Inquire</a></nav></header>
 <main class="page">
 <h1>Clients</h1>
-<p>Please use your line.</p>
+<form id="signin" autocomplete="off" novalidate>
+<label><span>Client ID</span><input name="client_id" autocomplete="off" required></label>
+<label><span>Passphrase</span><input name="passphrase" type="password" autocomplete="off" required></label>
+<button type="submit">Sign in</button>
+</form>
+<p class="fine" id="signin-msg" aria-live="polite"></p>
 </main>
+<script>
+document.getElementById('signin').addEventListener('submit',function(e){
+  e.preventDefault();
+  this.reset();
+  document.getElementById('signin-msg').textContent='Unable to sign in.';
+});
+</script>
 <footer class="foot">
 <span>&copy; 2026 Within Six Advisors, LLC</span>
 <nav aria-label="Footer"><a href="clients.html">Clients</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
